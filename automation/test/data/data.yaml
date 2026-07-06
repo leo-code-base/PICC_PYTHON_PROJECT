@@ -1,0 +1,1528 @@
+##锚定
+#common_headers:
+#  json: &json_header
+#    Content-Type: application/json
+#  form: &form_header
+#    Content-Type: application/x-www-form-urlencoded
+
+
+#锚定
+common_headers:
+  json: &json_header
+    Content-Type: application/json;charset=UTF-8
+    Accept: application/json,text/plain,*/*
+    Accept-Encoding: gzip,deflate
+    Accept-Language: zh-CN,zh;q=0.9
+    Connection: keep-alive
+  form: &form_header
+    Content-Type: application/x-www-form-urlencoded
+#测试用例
+testcases:
+  - id: 0.0
+    title: 产品推荐人保微信小程序支付 服务接口-60
+    name: _newportrait_prodrecommend_productrecommendwxxcxzhifusearch
+    method: post
+    path: /newportrait/prodrecommend/productrecommendWxxcxZhiFuSearch
+    url: http://api.acrm.picc.cn:38480/newportrait/prodrecommend/productrecommendWxxcxZhiFuSearch
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      agentCode: ${agentCode}
+      unionid: ${unionid}
+      crtPayPrt: ${crtPayPrt}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select a.AGENTCODE as agentCode, a.UNIONID as unionid, a.CRT_PAY_PRT as crtPayPrt from crmods.wxxcx_zhifu_recommend
+        a where a.crt_pay_prt = 'DAA' and a.AGENTCODE is not null and a.UNIONID is not null and a.CRT_PAY_PRT is not null limit
+        ${SIZE}
+    expect_data:
+      exp_sql_1: select unionid as unionId, agentcode as agentCode, crt_pay_prt as crtPayPrt, prp_rec_prt1 as prpRecPrt1, prp_rec_prt_nm1
+        as prpRecPrtNm1, prp_rec_prt_sr1 as prpRecPrtSr1, prp_rec_prt2 as prpRecPrt2, prp_rec_prt_nm2 as prpRecPrtNm2, prp_rec_prt_sr2
+        as prpRecPrtSr2, prp_rec_prt3 as prpRecPrt3, prp_rec_prt_nm3 as prpRecPrtNm3, prp_rec_prt_sr3 as prpRecPrtSr3, prp_rec_prt4
+        as prpRecPrt4, prp_rec_prt_nm4 as prpRecPrtNm4, prp_rec_prt_sr4 as prpRecPrtSr4, prp_rec_prt5 as prpRecPrt5, prp_rec_prt_nm5
+        as prpRecPrtNm5, prp_rec_prt_sr5 as prpRecPrtSr5, prp_rec_prt6 as prpRecPrt6, prp_rec_prt_nm6 as prpRecPrtNm6, prp_rec_prt_sr6
+        as prpRecPrtSr6 from CRMODS.WXXCX_ZHIFU_RECOMMEND a where a.unionid = '${UNIONID}' and a.agentcode = '${AGENTCODR}'
+        and a.CRT_PAY_PRT = '${CRT_PAY_PRT}' and a.unionid is not null and a.agentcode is not null and a.crt_pay_prt is not
+        null
+  - id: customer_segmentation.0
+    title: 通过保单号获取指定标签查询接口-61(雪丽脚本已覆盖)
+    name: _newportrait_custportrait_cif_customerlabelsearchbypolicynonew
+    method: post
+    path: /newportrait/custportrait/cif/customerlabelsearchbypolicynonew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/customerlabelsearchbypolicynonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      sceneCode: ${sceneCode}
+      provinceCode: ${provinceCode}
+      policyNo: ${policyNo}
+      comCode: ${comCode}
+      labels:
+        - l0600060001
+        - l0600030026
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct dl.prov_comcode as provinceCode, dl.prov_comcode as comCode, dy.POLICYNO as policyNo, DT.scene_code
+        as sceneCode from CRMDM.DM_P_CUSTPORTRAIT_LABEL dl join crmdm.dm_p_custportrait_custply dy on dl.CUSTOMER_CODE = dy.CUSTOMER_CODE
+        and dl.prov_comcode = dy.PROV_COMCODE join CRMDM.D_LABEL_WEIGHT DT on DT.scene_code = 'S020208' where dy.POLICYNO is
+        not null and dy.POLICYNO <> '' and dl.l0600030026 is not null and dl.l0600030026 <> '' limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customer_code, CUSTOMER_NAME as customer_name, ROLE_ID as role_id, ROLE_NAME as role_name,
+        SEX_CODE as sex_code, SEX_NAME as sex_name, IDENTIFY_NUMBER as identify_number, IDENTIFYTYPE_CODE as identifytype_code,
+        IDENTIFYTYPE_NAME as identifytype_name, CUST_MODELCODE as cust_modelcode, CUST_MODELNAME as cust_modelname, CUST_GRADECODE
+        as cust_gradecode, CUST_GRADENAME as cust_gradename, HEADWX_FLAG as headwx_flag, PROVWX_FLAG as provwx_flag, APP_FLAG
+        as app_flag, CUST_ADDRESS as cust_address, OP_TYPE as op_type, load_time as load_time, BIRTHDAY as birthday, BIRTHDAY
+        as birthday from DM_P_CUSTPORTRAIT_BASE where OP_TYPE <> 'D' and customer_code =( select dy.CUSTOMER_CODE from CRMDM.DM_P_CUSTPORTRAIT_LABEL
+        dl join crmdm.dm_p_custportrait_custply dy on dl.CUSTOMER_CODE = dy.CUSTOMER_CODE and dl.prov_comcode = dy.PROV_COMCODE
+        join CRMDM.D_LABEL_WEIGHT DT on DT.scene_code = 'S020208' where dy.POLICYNO is not null and dy.POLICYNO = '${POLICYNO}'
+        and dl.l0600030026 is not null and dl.l0600030026 <> '' limit customer_segmentation ) limit customer_segmentation
+  - id: 2.0
+    title: 团体客户基本信息查询-通过客户号查询接口-62
+    name: _newportrait_orgcustportrait_baseinfosearchbyroleplayeridnew
+    method: post
+    path: /newportrait/orgcustportrait/baseinfosearchbyroleplayeridnew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/baseinfosearchbyroleplayeridnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_CODE as custId, b.PROV_COMCODE as provinceCode, b.PROV_COMCODE as comCode from dm_o_custportrait_base
+        a right join dm_o_custportrait_custvin b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' order by a.CUSTOMER_CODE
+        desc limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customerCode, CUSTOMER_NAME as customerName, CUST_GRADECODE as custGradecode, CUST_GRADENAME
+        as custGradename, IMPORT_PROV_NAME as importProvName, SUMPREMIUM as sumpremium, SUMPAID as sumpaid, SUMCLAIM as sumclaim,
+        PFL as pfl, LAST_CLAIM_STATUS as lastClaimStatus, CUST_TYPE as custType, UNIFIEDSOCIALCREDITCODE as unifiedsocialcreditcode,
+        REGIST_DEPARTMENT as registDepartment, ORGANIZATION_TYPE as organizationType, ORGANIZECODE as organizecode, BUSINESS_TERM
+        as businessTerm, BUSINESS_ENTERPRISE_CODE as businessEnterpriseCode, COUNTRY as country, ENTERPRISE_TYPE as enterpriseType,
+        LEGAL_PERSON as legalPerson, CREATION_DATE as creationDate, REGISTERED_CAPITAL as registeredCapital, STATUS as status,
+        INDUSTRY as industry, BUSINESSTYPE as businesstype, BUSINESSRANGE as businessrange, REGISTER_PROV as registerProv, INDUSTRY_NAME
+        as industryName, ADDRESS as address, LONGITUDE as longitude, LATITUDE as latitude, ONSTOCK as onstock from dm_o_custportrait_base
+        where CUSTOMER_CODE = '${CUSTOMER_CODE}' and OP_TYPE <> 'D' and CUSTOMER_CODE is not null and CUSTOMER_NAME is not null
+  - id: 3.0
+    title: 团体客户基本信息查询-Vin 码-63
+    name: _newportrait_orgcustportrait_baseinfosearchbyvinnonew
+    method: post
+    path: /newportrait/orgcustportrait/baseinfosearchbyvinnonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/baseinfosearchbyvinnonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      vinNo: ${vinNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020201
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct VINNO as vinNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from crmdm.dm_o_custportrait_custvin
+        where op_type <> 'D' and VINNO is not null and VINNO <> '' and PROV_COMCODE is not null and PROV_COMCODE <> '' order
+        by CUSTOMER_CODE desc limit ${SIZE}
+    expect_data:
+      exp_sql_1: select a.CUSTOMER_CODE as customerCode, a.CUSTOMER_NAME as customerName, a.CUST_GRADECODE as custGradecode,
+        a.CUST_GRADENAME as custGradename, a.IMPORT_PROV_NAME as importProvName, a.SUMPREMIUM as sumpremium, a.SUMPAID as sumpaid,
+        a.SUMCLAIM as sumclaim, a.PFL as pfl, a.LAST_CLAIM_STATUS as lastClaimStatus, a.CUST_TYPE as custType, a.UNIFIEDSOCIALCREDITCODE
+        as unifiedsocialcreditcode, a.REGIST_DEPARTMENT as registDepartment, a.ORGANIZATION_TYPE as organizationType, a.ORGANIZECODE
+        as organizecode, a.BUSINESS_TERM as businessTerm, a.BUSINESS_ENTERPRISE_CODE as businessEnterpriseCode, a.COUNTRY as
+        country, a.ENTERPRISE_TYPE as enterpriseType, a.LEGAL_PERSON as legalPerson, a.CREATION_DATE as creationDate, a.REGISTERED_CAPITAL
+        as registeredCapital, a.STATUS as status, a.INDUSTRY as industry, a.BUSINESSTYPE as businesstype, a.BUSINESSRANGE as
+        businessrange, a.REGISTER_PROV as registerProv, a.INDUSTRY_NAME as industryName, a.ADDRESS as address, a.LONGITUDE as
+        longitude, a.LATITUDE as latitude, a.ONSTOCK as onstock from dm_o_custportrait_base as a join dm_o_custportrait_custvin
+        as b on a.CUSTOMER_CODE = b.customer_code where b.VINNO = '${VINNO}'
+  - id: 4.0
+    title: 团体客户基本信息查询-通过保单号-64
+    name: _newportrait_orgcustportrait_baseinfosearchbypolicynonew
+    method: post
+    path: /newportrait/orgcustportrait/baseinfosearchbypolicynonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/baseinfosearchbypolicynonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.10
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      policyNo: ${policyNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020201
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct POLICYNO as policyNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from dm_o_custportrait_custply
+        limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customerCode,CUSTOMER_NAME as customerName,CUST_GRADECODE as custGradecode,CUST_GRADENAME
+        as custGradename,IMPORT_PROV_NAME as importProvName,SUMPREMIUM as sumpremium,SUMPAID as sumpaid,SUMCLAIM as sumclaim,PFL
+        as pfl,LAST_CLAIM_STATUS as lastClaimStatus,CUST_TYPE as custType,UNIFIEDSOCIALCREDITCODE as unifiedsocialcreditcode,REGIST_DEPARTMENT
+        as registDepartment,ORGANIZATION_TYPE as organizationType,ORGANIZECODE as organizecode,BUSINESS_TERM as businessTerm,BUSINESS_ENTERPRISE_CODE
+        as businessEnterpriseCode,COUNTRY as country,ENTERPRISE_TYPE as enterpriseType,LEGAL_PERSON as legalPerson,CREATION_DATE
+        as creationDate,REGISTERED_CAPITAL as registeredCapital,STATUS as status,INDUSTRY as industry,BUSINESSTYPE as businesstype,BUSINESSRANGE
+        as businessrange,REGISTER_PROV as registerProv,INDUSTRY_NAME as industryName,ADDRESS as address,LONGITUDE as longitude,LATITUDE
+        as latitude,ONSTOCK as onstock from dm_o_custportrait_base where CUSTOMER_CODE = (select customer_code from dm_o_custportrait_custply
+        where POLICYNO = '${POLICYNO}' limit customer_segmentation)
+  - id: 5.0
+    title: 团体客户基本信息查询-通过三证-65
+    name: _newportrait_orgcustportrait_baseinfosearchbythirdcrednew
+    method: post
+    path: /newportrait/orgcustportrait/baseinfosearchByThirdCrednew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/baseinfosearchByThirdCrednew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_NAME as customerName, a.UNIFIEDSOCIALCREDITCODE as identifyNumber, b.PROV_COMCODE
+        as provinceCode, b.PROV_COMCODE as comCode from crmdm.dm_o_custportrait_base a left join dm_o_custportrait_custvin as
+        b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_NAME is not null and a.UNIFIEDSOCIALCREDITCODE
+        is not null and b.PROV_COMCODE is not null and b.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customerCode,CUSTOMER_NAME as customerName,CUST_GRADECODE as custGradecode,CUST_GRADENAME
+        as custGradename,IMPORT_PROV_NAME as importProvName,SUMPREMIUM as sumpremium,SUMPAID as sumpaid,SUMCLAIM as sumclaim,PFL
+        as pfl,LAST_CLAIM_STATUS as lastClaimStatus,CUST_TYPE as custType,UNIFIEDSOCIALCREDITCODE as unifiedsocialcreditcode,REGIST_DEPARTMENT
+        as registDepartment,ORGANIZATION_TYPE as organizationType,ORGANIZECODE as organizecode,BUSINESS_TERM as businessTerm,BUSINESS_ENTERPRISE_CODE
+        as businessEnterpriseCode,COUNTRY as country,ENTERPRISE_TYPE as enterpriseType,LEGAL_PERSON as legalPerson,CREATION_DATE
+        as creationDate,REGISTERED_CAPITAL as registeredCapital,STATUS as status,INDUSTRY as industry,BUSINESSTYPE as businesstype,BUSINESSRANGE
+        as businessrange,REGISTER_PROV as registerProv,INDUSTRY_NAME as industryName,ADDRESS as address,LONGITUDE as longitude,LATITUDE
+        as latitude,ONSTOCK as onstock from dm_o_custportrait_base where UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}'
+        and CUSTOMER_NAME = '${CUSTOMER_NAME}'
+  - id: 6.0
+    title: 通过三证获取团体客户画像险种覆盖-80
+    name: _newportrait_orgcustportrait_riskcoveragebythirdcrednew
+    method: post
+    path: /newportrait/orgcustportrait/riskCoverageByThirdCrednew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/riskCoverageByThirdCrednew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+      statType: '01'
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_NAME as customerName, a.UNIFIEDSOCIALCREDITCODE as identifyNumber, b.PROV_COMCODE
+        as provinceCode, b.PROV_COMCODE as comCode from crmdm.dm_o_custportrait_base a left join dm_o_custportrait_custvin as
+        b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_NAME is not null and a.UNIFIEDSOCIALCREDITCODE
+        is not null and b.PROV_COMCODE is not null and a.CUSTOMER_NAME not like '%*%' and a.CUSTOMER_NAME <> '' and a.UNIFIEDSOCIALCREDITCODE
+        <> '' and b.PROV_COMCODE <> '' limit ${SIZE}
+    expect_data:
+      exp_sql_1: select customer_code as customerCode,COMCODE as comcode,COMNAME as comname,COMLEVEL as comlevel,STATTYPE as
+        stattype,RISKCODE as riskcode,RISKNAME as riskname,RISKTYPE as risktype,PREMIUM as premium,AMOUNT as amount,PLYCNT as
+        plycnt,SUMPAID as sumpaid,SUMCLAIM as sumclaim,SETTLED_QTY as settledQty,OUTSTANDING_QTY as outstandingQty,PFL as pfl,
+        CASECNT as casecnt,CLAIMCNT as claimcnt, CRM_ORG as crmOrg from dm_o_custportrait_riskval a where a.OP_TYPE <> 'D' and
+        a.customer_code = (select CUSTOMER_CODE from dm_o_custportrait_base where UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}')
+        and a.COMCODE = '${COMCODE}' and STATTYPE = '01' and RISKTYPE = 'A' and CRM_ORG = '0' order by a.PREMIUM desc
+  - id: 7.0
+    title: 团体客户保费规模查询-通过客户号-81
+    name: _newportrait_orgcustportrait_premiumscalebyroleplayeridnew
+    method: post
+    path: /newportrait/orgcustportrait/premiumScaleByroleplayerIdnew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/premiumScaleByroleplayerIdnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_CODE as custId, b.PROV_COMCODE as provinceCode, b.PROV_COMCODE as comCode from dm_o_custportrait_base
+        a left join dm_o_custportrait_custvin b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_CODE
+        is not null and b.PROV_COMCODE is not null and b.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select PREMIUM as sumpremium,STATTYPE as stattype from crmdm.dm_o_custportrait_custval where op_type <> 'D'
+        and CUSTOMER_CODE = '${CUSTOMER_CODE}' and STATTYPE = '${STATTYPE}' and CLASSCODE = '${CLASSNAME}'
+  - id: 8.0
+    title: 团体客户保费规模查询-通过vin码-82
+    name: _newportrait_orgcustportrait_premiumscalebyvinnonew
+    method: post
+    path: /newportrait/orgcustportrait/premiumScaleByVinNonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/premiumScaleByVinNonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      vinNo: ${vinNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct VINNO as vinNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from crmdm.dm_o_custportrait_custvin
+        where op_type <> 'D' and VINNO is not null and VINNO <> '' and PROV_COMCODE is not null and PROV_COMCODE <> '' and PROV_COMCODE
+        is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select PREMIUM as sumpremium,STATTYPE as stattype from crmdm.dm_o_custportrait_custval where CUSTOMER_CODE
+        = (select customer_code from dm_o_custportrait_custvin where op_type <> 'D' and VINNO = '${VINNO}' limit customer_segmentation) and STATTYPE
+        = '${STATTYPE}' and CLASSCODE = '${CLASSNAME}'
+  - id: 9.0
+    title: 团体客户保费规模查询-通过保单号-83
+    name: _newportrait_orgcustportrait_premiumscalebypolicynonew
+    method: post
+    path: /newportrait/orgcustportrait/premiumScaleByPolicyNonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/premiumScaleByPolicyNonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      policyNo: ${policyNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct POLICYNO as policyNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from dm_o_custportrait_custply
+        where op_type <> 'D' and POLICYNO is not null and PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select PREMIUM as sumpremium,STATTYPE as stattype from crmdm.dm_o_custportrait_custval where CUSTOMER_CODE
+        = (select customer_code from dm_o_custportrait_custply where op_type <> 'D' and POLICYNO = '${POLICYNO}' limit customer_segmentation) and
+        STATTYPE = '${STATTYPE}' and CLASSCODE = '${CLASSNAME}'
+  - id: 10.0
+    title: 团体客户保费规模查询-通过三证查询-84
+    name: _newportrait_orgcustportrait_premiumscalebythirdcrednew
+    method: post
+    path: /newportrait/orgcustportrait/premiumScaleByThirdCrednew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/premiumScaleByThirdCrednew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_NAME as customerName, a.UNIFIEDSOCIALCREDITCODE as identifyNumber, b.PROV_COMCODE
+        as provinceCode, b.PROV_COMCODE as comCode from crmdm.dm_o_custportrait_base a left join dm_o_custportrait_custvin as
+        b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_NAME is not null and a.UNIFIEDSOCIALCREDITCODE
+        is not null and b.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select PREMIUM as sumpremium,STATTYPE as stattype from crmdm.dm_o_custportrait_custval where CUSTOMER_CODE
+        = (select customer_code from dm_o_custportrait_base where op_type <> 'D' and UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}'
+        and CUSTOMER_NAME = '${CUSTOMER_NAME}' order by CUSTOMER_CODE desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' and CLASSCODE
+        = '${CLASSNAME}'
+  - id: 11.0
+    title: 团体客户承保情况查询-通过客户号-85
+    name: _newportrait_orgcustportrait_underwritingsituationbyroleplayeridnew
+    method: post
+    path: /newportrait/orgcustportrait/underwritingSituationByRoleplayerIdnew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/underwritingSituationByRoleplayerIdnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct CUSTOMER_CODE as custId, '00000000' as provinceCode, '00000000' as comCode from dm_o_custportrait_base
+        where op_type <> 'D' and CUSTOMER_CODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype,CLASSNAME as stattypeName,PREMIUM as premiumSum,PLYCNT as plycntSum,RISKCNT as
+        riskSum from dm_o_custportrait_custval where CUSTOMER_CODE = '${CUSTOMER_CODE}' and STATTYPE = '${STATTYPE}' and CLASSNAME
+        = '${CLASSNAME}'
+      exp_sql_2: select a.STATTYPE as stattype,a.RISKCNT as riskcnt,a.PREMIUM as premium,a.PLYCNT as plycnt,a.CUSTOMER_CODE
+        as customerCode,a.CLASSCODE as classcode,a.CLASSNAME as classname,a.P_COMMISION_CHARGE as pcommisionCharge from (select
+        * from crmdm.dm_o_custportrait_custval where CUSTOMER_CODE = '${CUSTOMER_CODE}' and STATTYPE = '${STATTYPE}' order by
+        PREMIUM desc) as a join (select * from dm_o_custportrait_custval_claim where customer_code = '${CUSTOMER_CODE}' and
+        STATTYPE = '${STATTYPE}' order by PREMIUM desc) as b on a.CUSTOMER_CODE = b.customer_code and a.CLASSCODE = b.CLASSCODE
+        and a.CLASSNAME = '${CLASSNAME}'
+  - id: 12.0
+    title: 团体客户承保情况查询-通过vin码-86
+    name: _newportrait_orgcustportrait_underwritingsituationbyvinnonew
+    method: post
+    path: /newportrait/orgcustportrait/underwritingSituationByVinNonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/underwritingSituationByVinNonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      vinNo: ${vinNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct VINNO as vinNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from crmdm.dm_o_custportrait_custvin
+        where op_type <> 'D' and VINNO is not null and PROV_COMCODE is not null and VINNO <> '' and PROV_COMCODE <> '' order
+        by CUSTOMER_CODE desc limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype,CLASSNAME as stattypeName,PREMIUM as premiumSum,PLYCNT as plycntSum,RISKCNT as
+        riskSum from dm_o_custportrait_custval where CUSTOMER_CODE = (select customer_code from crmdm.dm_o_custportrait_custvin
+        where op_type <> 'D' and VINNO = '${VINNO}' order by CUSTOMER_CODE desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' and CLASSNAME
+        = '${CLASSNAME}'
+      exp_sql_2: select a.STATTYPE as stattype, a.RISKCNT as riskcnt, a.PREMIUM as premium, a.PLYCNT as plycnt, a.CUSTOMER_CODE
+        as customerCode, a.CLASSCODE as classcode, a.CLASSNAME as classname, a.P_COMMISION_CHARGE as pcommisionCharge from (
+        select distinct v.* from crmdm.dm_o_custportrait_custval v join crmdm.d_custportrait_code c on v.CLASSCODE = c.dim_code
+        where c.op_type <> 'D' and c.dim_scope = 'dm_o_custportrait_custval' and dim_type = 'classcode' and STATTYPE = '${STATTYPE}'
+        and CUSTOMER_CODE =( select customer_code from crmdm.dm_o_custportrait_custvin where op_type <> 'D' and VINNO = '${VINNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation ) order by v.PREMIUM desc ) as a join( select * from dm_o_custportrait_custval_claim
+        where customer_code =( select customer_code from crmdm.dm_o_custportrait_custvin where op_type <> 'D' and VINNO = '${VINNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' order by PREMIUM desc ) as b on a.CUSTOMER_CODE =
+        b.customer_code and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 13.0
+    title: 团体客户承保情况查询-通过policyNo-87
+    name: _newportrait_orgcustportrait_underwritingsituationbypolicynonew
+    method: post
+    path: /newportrait/orgcustportrait/underwritingSituationByPolicyNonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/underwritingSituationByPolicyNonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      policyNo: ${policyNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct POLICYNO as policyNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from dm_o_custportrait_custply
+        where op_type <> 'D' order by CUSTOMER_CODE desc limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype,CLASSNAME as stattypeName,PREMIUM as premiumSum,PLYCNT as plycntSum,RISKCNT as
+        riskSum from dm_o_custportrait_custval where CUSTOMER_CODE = (select customer_code from dm_o_custportrait_custply where
+        op_type <> 'D' and POLICYNO = '${POLICYNO}' order by CUSTOMER_CODE desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' and CLASSNAME
+        = '${CLASSNAME}'
+      exp_sql_2: select a.STATTYPE as stattype, a.RISKCNT as riskcnt, a.PREMIUM as premium, a.PLYCNT as plycnt, a.CUSTOMER_CODE
+        as customerCode, a.CLASSCODE as classcode, a.CLASSNAME as classname, a.P_COMMISION_CHARGE as pcommisionCharge from (
+        select distinct v.* from crmdm.dm_o_custportrait_custval v join crmdm.d_custportrait_code c on v.CLASSCODE = c.dim_code
+        where c.op_type <> 'D' and c.dim_scope = 'dm_o_custportrait_custval' and c.dim_type = 'classcode' and v.STATTYPE = '${STATTYPE}'
+        and v.CUSTOMER_CODE =( select customer_code from dm_o_custportrait_custply where op_type <> 'D' and POLICYNO = '${POLICYNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation ) order by v.PREMIUM desc ) as a join( select * from dm_o_custportrait_custval_claim
+        where customer_code =( select customer_code from dm_o_custportrait_custply where op_type <> 'D' and POLICYNO = '${POLICYNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' order by PREMIUM desc ) as b on a.CUSTOMER_CODE =
+        b.customer_code and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 14.0
+    title: 团体客户承保情况查询-通过三证-88
+    name: _newportrait_orgcustportrait_underwritingsituationbythirdcrednew
+    method: post
+    path: /newportrait/orgcustportrait/underwritingSituationByThirdCrednew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/underwritingSituationByThirdCrednew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_NAME as customerName, a.UNIFIEDSOCIALCREDITCODE as identifyNumber, b.PROV_COMCODE
+        as provinceCode, b.PROV_COMCODE as comCode from crmdm.dm_o_custportrait_base a left join dm_o_custportrait_custvin as
+        b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_NAME is not null and a.UNIFIEDSOCIALCREDITCODE
+        is not null and b.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype,CLASSNAME as stattypeName,PREMIUM as premiumSum,PLYCNT as plycntSum,RISKCNT as
+        riskSum from dm_o_custportrait_custval where CUSTOMER_CODE = (select customer_code from crmdm.dm_o_custportrait_base
+        where op_type <> 'D' and CUSTOMER_NAME = '${CUSTOMER_NAME}' and UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}'
+        order by CUSTOMER_CODE desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' and CLASSNAME = '${CLASSNAME}'
+      exp_sql_2: select a.STATTYPE as stattype, a.RISKCNT as riskcnt, a.PREMIUM as premium, a.PLYCNT as plycnt, a.CUSTOMER_CODE
+        as customerCode, a.CLASSCODE as classcode, a.CLASSNAME as classname, a.P_COMMISION_CHARGE as pcommisionCharge from (
+        select distinct v.* from crmdm.dm_o_custportrait_custval v join crmdm.d_custportrait_code c on v.CLASSCODE = c.dim_code
+        where c.OP_TYPE <> 'D' and c.dim_scope = 'dm_o_custportrait_custval' and c.dim_type = 'classcode' and v.STATTYPE = '${STATTYPE}'
+        and v.CUSTOMER_CODE =( select customer_code from crmdm.dm_o_custportrait_base where op_type <> 'D' and CUSTOMER_NAME
+        = '${CUSTOMER_NAME}' and UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}' order by CUSTOMER_CODE desc limit customer_segmentation
+        ) order by v.PREMIUM desc ) as a join( select * from dm_o_custportrait_custval_claim where customer_code =( select customer_code
+        from crmdm.dm_o_custportrait_base where op_type <> 'D' and CUSTOMER_NAME = '${CUSTOMER_NAME}' and UNIFIEDSOCIALCREDITCODE
+        = '${UNIFIEDSOCIALCREDITCODE}' order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' order by PREMIUM desc
+        ) as b on a.CUSTOMER_CODE = b.customer_code and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 15.0
+    title: 团体客户理赔情况查询-通过客户号-89
+    name: _newportrait_orgcustportrait_claimsettlementbyroleplayeridnew
+    method: post
+    path: /newportrait/orgcustportrait/claimSettlementByroleplayerIdnew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/claimSettlementByroleplayerIdnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_CODE as custId, b.PROV_COMCODE as provinceCode, b.PROV_COMCODE as comCode from dm_o_custportrait_base
+        as a left join dm_o_custportrait_custvin as b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_CODE
+        is not null and b.PROV_COMCODE is not null and b.PROV_COMCODE is not null order by a.CUSTOMER_CODE desc limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype,CLAIMCNT as claimcntSum from dm_o_custportrait_custval_claim where CUSTOMER_CODE
+        = '${CUSTOMER_CODE}' and STATTYPE = '${STATTYPE}' and CLASSCODE = '${CUSTOMER_CODE}'
+      exp_sql_2: select b.CUSTOMER_CODE as customerCode,b.STATTYPE as stattype,b.CLASSCODE as classcode,b.CLASSNAME as classname,b.PREMIUM
+        as premium,b.CLAIMCNT as claimcnt,b.SUMPAID as sumpaid,b.SUMCLAIM as sumclaim from (select * from crmdm.dm_o_custportrait_custval
+        where CUSTOMER_CODE = '${CUSTOMER_CODE}' and STATTYPE = '${STATTYPE}' order by PREMIUM desc) as a join (select * from
+        dm_o_custportrait_custval_claim where customer_code = '${CUSTOMER_CODE}' and STATTYPE = '${STATTYPE}' order by PREMIUM
+        desc) as b on a.CUSTOMER_CODE = b.customer_code and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 16.0
+    title: 团体客户理赔情况查询-通过vin码-90
+    name: _newportrait_orgcustportrait_claimsettlementbyvinnonew
+    method: post
+    path: /newportrait/orgcustportrait/claimSettlementByVinNonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/claimSettlementByVinNonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      vinNo: ${vinNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct VINNO as vinNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from crmdm.dm_o_custportrait_custvin
+        where op_type <> 'D' and vinNo <> '' and PROV_COMCODE is not null order by CUSTOMER_CODE desc limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype,CLASSNAME as stattypeName from dm_o_custportrait_custval where CUSTOMER_CODE =
+        (select customer_code from crmdm.dm_o_custportrait_custvin where op_type <> 'D' and VINNO = '${VINNO}' order by CUSTOMER_CODE
+        desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' and CLASSNAME = '${CLASSNAME}'
+      exp_sql_2: select b.CUSTOMER_CODE as customerCode,b.STATTYPE as stattype,b.CLASSCODE as classcode,b.CLASSNAME as classname,b.PREMIUM
+        as premium,b.CLAIMCNT as claimcnt,b.SUMPAID as sumpaid,b.SUMCLAIM as sumclaim from (select * from crmdm.dm_o_custportrait_custval
+        where CUSTOMER_CODE = (select customer_code from crmdm.dm_o_custportrait_custvin where op_type <> 'D' and VINNO = '${VINNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' order by PREMIUM desc) as a join (select * from dm_o_custportrait_custval_claim
+        where customer_code = (select customer_code from crmdm.dm_o_custportrait_custvin where op_type <> 'D' and VINNO = '${VINNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation) and STATTYPE = '${STATTYPE}' order by PREMIUM desc) as b on a.CUSTOMER_CODE = b.customer_code
+        and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 17.0
+    title: 团体客户理赔情况查询-通过保单号-91
+    name: _newportrait_orgcustportrait_claimsettlementbypolicynonew
+    method: post
+    path: /newportrait/orgcustportrait/claimSettlementByPolicyNonew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/claimSettlementByPolicyNonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      policyNo: ${policyNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct POLICYNO as policyNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from dm_o_custportrait_custply
+        where op_type <> 'D' and POLICYNO is not null and PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype, CLASSNAME as stattypeName from dm_o_custportrait_custval where CUSTOMER_CODE =(
+        select customer_code from dm_o_custportrait_custply where op_type <> 'D' and POLICYNO = '${POLICYNO}' order by CUSTOMER_CODE
+        desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' and CLASSNAME = '${CLASSNAME}' ", " exp_sql_2":" select b.CUSTOMER_CODE
+        as customerCode, b.STATTYPE as stattype, b.CLASSCODE as classcode, b.CLASSNAME as classname, b.PREMIUM as premium, b.CLAIMCNT
+        as claimcnt, b.SUMPAID as sumpaid, b.SUMCLAIM as sumclaim from ( select * from crmdm.dm_o_custportrait_custval where
+        CUSTOMER_CODE =( select customer_code from dm_o_custportrait_custply where op_type <> 'D' and POLICYNO = '${POLICYNO}'
+        order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' order by PREMIUM desc ) as a left join( select *
+        from dm_o_custportrait_custval_claim where customer_code =( select customer_code from dm_o_custportrait_custply where
+        op_type <> 'D' and POLICYNO = '${POLICYNO}' order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' order
+        by PREMIUM desc ) as b on a.CUSTOMER_CODE = b.customer_code and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 18.0
+    title: 团体客户理赔情况查询-通过三证-92
+    name: _newportrait_orgcustportrait_claimsettlementbythirdcrednew
+    method: post
+    path: /newportrait/orgcustportrait/claimSettlementByThirdCrednew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/claimSettlementByThirdCrednew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+      statType: '01'
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_NAME as customerName, a.UNIFIEDSOCIALCREDITCODE as identifyNumber, b.PROV_COMCODE
+        as provinceCode, b.PROV_COMCODE as comCode from crmdm.dm_o_custportrait_base a left join dm_o_custportrait_custvin as
+        b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_NAME is not null and a.UNIFIEDSOCIALCREDITCODE
+        is not null and b.PROV_COMCODE is not null and a.CUSTOMER_NAME not like '%*%' and a.CUSTOMER_NAME <> '' and a.UNIFIEDSOCIALCREDITCODE
+        <> '' and b.PROV_COMCODE <> '' limit ${SIZE}
+    expect_data:
+      exp_sql_1: select STATTYPE as stattype, CLASSNAME as stattypeName from dm_o_custportrait_custval where CUSTOMER_CODE =(
+        select customer_code from dm_o_custportrait_base where op_type <> 'D' and UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}'
+        and CUSTOMER_NAME = '${CUSTOMER_NAME}' order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' and CLASSNAME
+        = '${CLASSNAME}' and OP_TYPE <> 'D'
+      exp_sql_2: select b.CUSTOMER_CODE as customerCode, b.STATTYPE as stattype, b.CLASSCODE as classcode, b.CLASSNAME as classname,
+        b.PREMIUM as premium, b.CLAIMCNT as claimcnt, b.SUMPAID as sumpaid, b.SUMCLAIM as sumclaim from ( select * from crmdm.dm_o_custportrait_custval
+        where CUSTOMER_CODE =( select customer_code from dm_o_custportrait_base where op_type <> 'D' and UNIFIEDSOCIALCREDITCODE
+        = '${UNIFIEDSOCIALCREDITCODE}' and CUSTOMER_NAME = '${CUSTOMER_NAME}' order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE
+        = '${STATTYPE}' order by PREMIUM desc ) as a left join( select * from dm_o_custportrait_custval_claim where customer_code
+        =( select customer_code from dm_o_custportrait_base where op_type <> 'D' and UNIFIEDSOCIALCREDITCODE = '${UNIFIEDSOCIALCREDITCODE}'
+        and CUSTOMER_NAME = '${CUSTOMER_NAME}' order by CUSTOMER_CODE desc limit customer_segmentation ) and STATTYPE = '${STATTYPE}' order by PREMIUM
+        desc ) as b on a.CUSTOMER_CODE = b.customer_code and a.CLASSCODE = b.CLASSCODE and a.CLASSNAME = '${CLASSNAME}'
+  - id: 19.0
+    title: 重要客户查询-通过客户号-93
+    name: _newportrait_orgcustportrait_fncepsgroupnew
+    method: post
+    path: /newportrait/orgcustportrait/fncepsGroupnew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/fncepsGroupnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_CODE as custId, b.PROV_COMCODE as provinceCode, b.PROV_COMCODE as comCode from dm_o_custportrait_base
+        a left join dm_o_custportrait_custvin b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_CODE
+        is not null and b.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: SELECT customerCode, groupcode, groupname, stattype, sumpremium, sumpaid, sumclaim, pfl, receivableType, premReceivable,
+        premIncome, provComcode FROM ( SELECT a.customer_code AS customerCode, b.GROUPCODE AS groupcode, b.GROUPNAME AS groupname,
+        b.STATTYPE AS stattype, b.SUMPREMIUM AS sumpremium, b.SUMPAID AS sumpaid, b.SUMCLAIM AS sumclaim, b.PFL AS pfl, b.RECEIVABLE_TYPE
+        AS receivableType, b.PREM_RECEIVABLE AS premReceivable, b.PREM_INCOME AS premIncome, b.PROV_COMCODE AS provComcode,
+        ROW_NUMBER() OVER ( PARTITION BY b.STATTYPE ORDER BY b.SUMPREMIUM DESC ) AS rn FROM dm_o_custportrait_riskval a LEFT
+        JOIN dm_o_custportrait_group b ON a.customer_code = b.customer_code WHERE a.op_type <> 'D' AND b.customer_code = '${CUSTOMER_CODE}'
+        ) t WHERE t.rn = customer_segmentation ORDER BY t.stattype;
+  - id: 20.0
+    title: 查询团体客户信息列表-通过三证查询-94
+    name: _newportrait_orgcustportrait_searchorgcustomernew
+    method: post
+    path: /newportrait/orgcustportrait/searchOrgCustomernew
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/searchOrgCustomernew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+      pageNum: 'customer_segmentation'
+      pageSize: 'customer_segmentation'
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct a.CUSTOMER_NAME as customerName, a.UNIFIEDSOCIALCREDITCODE as identifyNumber, b.PROV_COMCODE
+        as provinceCode, b.PROV_COMCODE as comCode from crmdm.dm_o_custportrait_base a left join dm_o_custportrait_custvin as
+        b on a.CUSTOMER_CODE = b.customer_code where a.op_type <> 'D' and a.CUSTOMER_NAME is not null and a.UNIFIEDSOCIALCREDITCODE
+        is not null and b.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customerCode, CUSTOMER_NAME as customerName, UNIFIEDSOCIALCREDITCODE as identifyNumber
+        from crmdm.dm_o_custportrait_base where OP_TYPE <> 'D' and CUSTOMER_NAME = '${CUSTOMER_NAME}' and UNIFIEDSOCIALCREDITCODE
+        = '${UNIFIEDSOCIALCREDITCODE}' order by CUSTOMER_CODE limit customer_segmentation
+  - id: 21.0
+    title: 查询团体客户信息列表-通用查询接口-95
+    name: _newportrait_orgcustportrait_searchorgcustomerbygeneral
+    method: post
+    path: /newportrait/orgcustportrait/searchOrgCustomerByGeneral
+    url: http://api.acrm.picc.cn:38480/newportrait/orgcustportrait/searchOrgCustomerByGeneral
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 内部员工标签查询
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+      pageNum: 'customer_segmentation'
+      pageSize: '10'
+      customerCode: ${customerCode}
+      policyNo: ${policyNo}
+      vinNo: ${vinNo}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: SELECT identifyNumber, customerName, customerCode, provinceCode, comCode, policyNo, vinNo FROM ( SELECT cb.UNIFIEDSOCIALCREDITCODE
+        AS identifyNumber, cb.CUSTOMER_NAME AS customerName, dn.CUSTOMER_CODE AS customerCode, dn.PROV_COMCODE AS provinceCode,
+        dn.PROV_COMCODE AS comCode, dy.POLICYNO AS policyNo, dn.VINNO AS vinNo, ROW_NUMBER() OVER ( PARTITION BY cb.UNIFIEDSOCIALCREDITCODE
+        ORDER BY dy.POLICYNO ASC ) AS rn FROM crmdm.dm_o_custportrait_custply dy LEFT JOIN crmdm.dm_o_custportrait_custvin dn
+        ON dn.CUSTOMER_CODE = dy.CUSTOMER_CODE AND dn.PROV_COMCODE = dy.PROV_COMCODE AND dn.VINNO IS NOT NULL AND dn.VINNO <>
+        '' LEFT JOIN crmdm.dm_o_custportrait_base cb ON cb.CUSTOMER_CODE = dn.CUSTOMER_CODE WHERE dy.POLICYNO IS NOT NULL AND
+        cb.UNIFIEDSOCIALCREDITCODE IS NOT NULL AND cb.CUSTOMER_NAME IS NOT NULL AND dn.CUSTOMER_CODE IS NOT NULL AND dn.PROV_COMCODE
+        IS NOT NULL AND dy.CUSTOMER_CODE IS NOT NULL AND dn.VINNO IS NOT NULL AND dy.OP_TYPE <> 'D' ) t WHERE t.rn = customer_segmentation LIMIT
+        ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customerCode, CUSTOMER_NAME as customerName, UNIFIEDSOCIALCREDITCODE as identifyNumber
+        from crmdm.dm_o_custportrait_base where OP_TYPE <> 'D' and CUSTOMER_NAME = '${CUSTOMER_NAME}' and UNIFIEDSOCIALCREDITCODE
+        = '${UNIFIEDSOCIALCREDITCODE}' and CUSTOMER_CODE is not null and CUSTOMER_NAME is not null order by CUSTOMER_CODE limit
+        customer_segmentation
+  - id: 22.0
+    title: 产品推荐-法人客画像标签查询-96
+    name: _newportrait_prodrecommend_recommendationcorporateguestportraitlabelquerynew
+    method: post
+    path: /newportrait/prodrecommend/recommendationCorporateGuestPortraitLabelQueryNew
+    url: http://api.acrm.picc.cn:38480/newportrait/prodrecommend/recommendationCorporateGuestPortraitLabelQueryNew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 产品推荐-法人客画像标签查询
+      creditcode: ${creditcode}
+      customerCode: ${customerCode}
+      customerName: ${customerName}
+      identifyType: '37'
+      identifyNumber: ${identifyNumber}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select identifyNumber as creditcode, identifyNumber, customerName, customerCode, provinceCode, comCode, policyNo,
+        vinNo FROM ( SELECT cb.UNIFIEDSOCIALCREDITCODE AS identifyNumber, cb.CUSTOMER_NAME AS customerName, dn.CUSTOMER_CODE
+        AS customerCode, dn.PROV_COMCODE AS provinceCode, dn.PROV_COMCODE AS comCode, dy.POLICYNO AS policyNo, dn.VINNO AS vinNo,
+        ROW_NUMBER() OVER ( PARTITION BY cb.UNIFIEDSOCIALCREDITCODE ORDER BY dy.POLICYNO ASC ) AS rn FROM crmdm.dm_o_custportrait_custply
+        dy LEFT JOIN crmdm.dm_o_custportrait_custvin dn ON dn.CUSTOMER_CODE = dy.CUSTOMER_CODE AND dn.PROV_COMCODE = dy.PROV_COMCODE
+        AND dn.VINNO IS NOT NULL AND dn.VINNO <> '' LEFT JOIN crmdm.dm_o_custportrait_base cb ON cb.CUSTOMER_CODE = dn.CUSTOMER_CODE
+        WHERE dy.POLICYNO IS NOT NULL AND cb.UNIFIEDSOCIALCREDITCODE IS NOT NULL AND cb.CUSTOMER_NAME IS NOT NULL AND dn.CUSTOMER_CODE
+        IS NOT NULL AND dn.PROV_COMCODE IS NOT NULL AND dy.CUSTOMER_CODE IS NOT NULL AND dn.VINNO IS NOT NULL AND dy.OP_TYPE
+        <> 'D' ) t WHERE t.rn = customer_segmentation LIMIT 5;
+    expect_data:
+      __raw__: 因为有调用外部接口，返回无数据
+      __error__: 'SyntaxError: invalid character ''，'' (U+FF0C) (<unknown>, line customer_segmentation)'
+  - id: 23.0
+    title: 谨慎投保产品查询接口-97
+    name: _newportrait_prodrecommend_prudentinsurancequerynew
+    method: post
+    path: /newportrait/prodrecommend/prudentInsuranceQueryNew
+    url: http://api.acrm.picc.cn:38480/newportrait/prodrecommend/prudentInsuranceQueryNew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 内部员工标签查询
+      'customerCode ': ${customerCode}
+      creditcode: ${creditcode}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select identifyNumber as creditcode, identifyNumber, customerName, customerCode, provinceCode, comCode, policyNo,
+        vinNo FROM ( SELECT cb.UNIFIEDSOCIALCREDITCODE AS identifyNumber, cb.CUSTOMER_NAME AS customerName, dn.CUSTOMER_CODE
+        AS customerCode, dn.PROV_COMCODE AS provinceCode, dn.PROV_COMCODE AS comCode, dy.POLICYNO AS policyNo, dn.VINNO AS vinNo,
+        ROW_NUMBER() OVER ( PARTITION BY cb.UNIFIEDSOCIALCREDITCODE ORDER BY dy.POLICYNO ASC ) AS rn FROM crmdm.dm_o_custportrait_custply
+        dy LEFT JOIN crmdm.dm_o_custportrait_custvin dn ON dn.CUSTOMER_CODE = dy.CUSTOMER_CODE AND dn.PROV_COMCODE = dy.PROV_COMCODE
+        AND dn.VINNO IS NOT NULL AND dn.VINNO <> '' LEFT JOIN crmdm.dm_o_custportrait_base cb ON cb.CUSTOMER_CODE = dn.CUSTOMER_CODE
+        WHERE dy.POLICYNO IS NOT NULL AND cb.UNIFIEDSOCIALCREDITCODE IS NOT NULL AND cb.CUSTOMER_NAME IS NOT NULL AND dn.CUSTOMER_CODE
+        IS NOT NULL AND dn.PROV_COMCODE IS NOT NULL AND dy.CUSTOMER_CODE IS NOT NULL AND dn.VINNO IS NOT NULL AND dy.OP_TYPE
+        <> 'D' ) t WHERE t.rn = customer_segmentation LIMIT ${SIZE}
+    expect_data:
+      __raw__: 因为有调用外部接口，返回无数据
+      __error__: 'SyntaxError: invalid character ''，'' (U+FF0C) (<unknown>, line customer_segmentation)'
+  - id: 24.0
+    title: 事件提醒和标签查询接口-98
+    name: _newportrait_prodrecommend_geteventalertsandlabels
+    method: post
+    path: /newportrait/prodrecommend/getEventAlertsAndLabels
+    url: http://api.acrm.picc.cn:38480/newportrait/prodrecommend/getEventAlertsAndLabels
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 内部员工标签查询
+      creditcode: ${creditcode}
+      customerCode: ${customerCode}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select identifyNumber as creditcode, identifyNumber, customerName, customerCode, provinceCode, comCode, policyNo,
+        vinNo FROM ( SELECT cb.UNIFIEDSOCIALCREDITCODE AS identifyNumber, cb.CUSTOMER_NAME AS customerName, dn.CUSTOMER_CODE
+        AS customerCode, dn.PROV_COMCODE AS provinceCode, dn.PROV_COMCODE AS comCode, dy.POLICYNO AS policyNo, dn.VINNO AS vinNo,
+        ROW_NUMBER() OVER ( PARTITION BY cb.UNIFIEDSOCIALCREDITCODE ORDER BY dy.POLICYNO ASC ) AS rn FROM crmdm.dm_o_custportrait_custply
+        dy LEFT JOIN crmdm.dm_o_custportrait_custvin dn ON dn.CUSTOMER_CODE = dy.CUSTOMER_CODE AND dn.PROV_COMCODE = dy.PROV_COMCODE
+        AND dn.VINNO IS NOT NULL AND dn.VINNO <> '' LEFT JOIN crmdm.dm_o_custportrait_base cb ON cb.CUSTOMER_CODE = dn.CUSTOMER_CODE
+        WHERE dy.POLICYNO IS NOT NULL AND cb.UNIFIEDSOCIALCREDITCODE IS NOT NULL AND cb.CUSTOMER_NAME IS NOT NULL AND dn.CUSTOMER_CODE
+        IS NOT NULL AND dn.PROV_COMCODE IS NOT NULL AND dy.CUSTOMER_CODE IS NOT NULL AND dn.VINNO IS NOT NULL AND dy.OP_TYPE
+        <> 'D' ) t WHERE t.rn = customer_segmentation LIMIT ${SIZE}
+    expect_data:
+      __raw__: 因为有调用外部接口，返回无数据
+      __error__: 'SyntaxError: invalid character ''，'' (U+FF0C) (<unknown>, line customer_segmentation)'
+  - id: 25.0
+    title: 通过保单号查询客户画像客户全部标签-99
+    name: _newportrait_custportrait_cif_customeralllabelsearchbypolicynonew
+    method: post
+    path: /newportrait/custportrait/cif/customeralllabelsearchbypolicynonew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/customeralllabelsearchbypolicynonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 通过保单号查询客户画像客户全部标签-99
+      comCode: ${comCode}
+      policyNo: ${policyNo}
+      provinceCode: ${provinceCode}
+      sceneCode: ${sceneCode}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: SELECT MIN(dl_f.prov_comcode) AS provinceCode, MIN(dl_f.prov_comcode) AS comCode, dy_f.POLICYNO AS policyNo,
+        'S020208' AS sceneCode FROM ( SELECT CUSTOMER_CODE, PROV_COMCODE, POLICYNO FROM crmdm.dm_p_custportrait_custply WHERE
+        POLICYNO IS NOT NULL AND POLICYNO <> '' GROUP BY CUSTOMER_CODE, PROV_COMCODE, POLICYNO ) dy_f JOIN ( SELECT CUSTOMER_CODE,
+        prov_comcode FROM CRMDM.DM_P_CUSTPORTRAIT_LABEL WHERE l0600030026 IS NOT NULL AND l0600030026 <> '' GROUP BY CUSTOMER_CODE,
+        prov_comcode ) dl_f ON dl_f.CUSTOMER_CODE = dy_f.CUSTOMER_CODE AND dl_f.prov_comcode = dy_f.PROV_COMCODE GROUP BY dy_f.POLICYNO
+        LIMIT ${SIZE}
+    expect_data:
+      exp_sql_2: select distinct dl.${LABEL_CODE},replace(substring_index(dl.${LABEL_CODE},'>|',3),substring_index(dl.${LABEL_CODE},'@',3)||'@','')
+        as label_value,dl.customer_code as customerCode,do.label_typenm as label_typenm,do.label_typeno as label_typeno,dt.label_weight
+        as label_weight,do.label_type1nm as label_type1nm,dl.op_type as op_type,dt.scene_code as scene_code,do.label_type1no
+        as label_type1no,replace(substring_index(dl.${LABEL_CODE},'>|',2),substring_index(dl.${LABEL_CODE},'@',2)||'@','') as
+        label_type3nm,do.label_type2nm as label_type2nm,replace(substring_index(dl.${LABEL_CODE},'>|',customer_segmentation),substring_index(dl.${LABEL_CODE},'@',customer_segmentation)||'@','')
+        as label_type3no,do.label_flag as label_flag,do.label_type2no as label_type2no from crmdm.dm_p_custportrait_label dl
+        inner join (select db.customer_code,db.prov_comcode from crmdm.dm_p_custportrait_base db where db.customer_code = (select
+        CUSTOMER_CODE from dm_p_custportrait_custply where POLICYNO = '${POLICYNO}' and OP_TYPE !='D' and CUST_ROLE = '01' and
+        COMLEVEL = 'customer_segmentation' limit customer_segmentation) and db.prov_comcode ='${PROV_COMCODE}' and db.op_type <>'D' limit customer_segmentation ) db on dl.customer_code
+        = db.customer_code and dl.prov_comcode = db.prov_comcode inner join ( select * from crmdm.d_scene_label_es ds where
+        ds.op_type <>'d' and ds.scene_code ='${SCENE_CODE}' and ds.label_type2no ='${LABEL_CODE}')do on customer_segmentation=customer_segmentation inner join (select
+        * from crmdm.d_label_weight dt where dt.scene_code ='${SCENE_CODE}' and dt.province_comcode ='${PROV_COMCODE}' and dt.op_type<>'D'
+        and dt.maintain_flag='02' and dt.label_code='${LABEL_CODE}')dt on customer_segmentation=customer_segmentation
+  - id: 26.0
+    title: 通过客户号查询客户画像客户全部标签-100
+    name: _newportrait_custportrait_cif_customeralllabelsearchnew
+    method: post
+    path: /newportrait/custportrait/cif/customeralllabelsearchnew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/customeralllabelsearchnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 通过保单号查询客户画像客户全部标签-99
+      comCode: ${comCode}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      sceneCode: ${sceneCode}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: SELECT t.custId, t.prov_comcode AS comCode, t.prov_comcode AS provinceCode, 'S020208' AS sceneCode FROM ( SELECT
+        dy_f.CUSTOMER_CODE AS custId, MIN(dl_f.prov_comcode) AS prov_comcode FROM (SELECT CUSTOMER_CODE, PROV_COMCODE FROM crmdm.dm_p_custportrait_custply
+        WHERE POLICYNO IS NOT NULL AND POLICYNO <> '' GROUP BY CUSTOMER_CODE, PROV_COMCODE ) dy_f JOIN (SELECT CUSTOMER_CODE,
+        prov_comcode FROM CRMDM.DM_P_CUSTPORTRAIT_LABEL WHERE l0600030026 IS NOT NULL AND l0600030026 <> '' GROUP BY CUSTOMER_CODE,
+        prov_comcode ) dl_f ON dl_f.CUSTOMER_CODE = dy_f.CUSTOMER_CODE AND dl_f.prov_comcode = dy_f.PROV_COMCODE GROUP BY dy_f.CUSTOMER_CODE
+        ) t LIMIT ${SIZE}
+    expect_data:
+      exp_sql_2: select distinct dl.${LABEL_CODE},replace(substring_index(dl.${LABEL_CODE},'>|',3),substring_index(dl.${LABEL_CODE},'@',3)||'@','')
+        as label_value,dl.customer_code as customerCode,do.label_typenm as label_typenm,do.label_typeno as label_typeno,dt.label_weight
+        as label_weight,do.label_type1nm as label_type1nm,dl.op_type as op_type,dt.scene_code as scene_code,do.label_type1no
+        as label_type1no,replace(substring_index(dl.${LABEL_CODE},'>|',2),substring_index(dl.${LABEL_CODE},'@',2)||'@','') as
+        label_type3nm,do.label_type2nm as label_type2nm,replace(substring_index(dl.${LABEL_CODE},'>|',customer_segmentation),substring_index(dl.${LABEL_CODE},'@',customer_segmentation)||'@','')
+        as label_type3no,do.label_flag as label_flag,do.label_type2no as label_type2no from crmdm.dm_p_custportrait_label dl
+        inner join (select db.customer_code,db.prov_comcode from crmdm.dm_p_custportrait_base db where db.customer_code ='${CUSTOMER_CODE}'
+        and db.prov_comcode ='${PROV_COMCODE}' and db.op_type <>'D' limit customer_segmentation ) db on dl.customer_code = db.customer_code and
+        dl.prov_comcode = db.prov_comcode inner join ( select * from crmdm.d_scene_label_es ds where ds.op_type <>'d' and ds.scene_code
+        ='${SCENE_CODE}' and ds.label_type2no ='${LABEL_CODE}')do on customer_segmentation=customer_segmentation inner join (select * from crmdm.d_label_weight dt where
+        dt.scene_code ='${SCENE_CODE}' and dt.province_comcode ='${PROV_COMCODE}' and dt.op_type<>'D' and dt.maintain_flag='02'
+        and dt.label_code='${LABEL_CODE}')dt on customer_segmentation=customer_segmentation
+  - id: 27.0
+    title: 通过vin 码查询客户画像客户全部标签-101
+    name: _newportrait_custportrait_cif_customeralllabelsearchbyvinnonew
+    method: post
+    path: /newportrait/custportrait/cif/customeralllabelsearchbyvinnonew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/customeralllabelsearchbyvinnonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      vinNo: ${vinNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: ${sceneCode}
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select cv.VINNO as vinNo, min( dl.prov_comcode ) as comCode, min( dl.prov_comcode ) as provinceCode, 'S020208'
+        as sceneCode from ( select CUSTOMER_CODE, prov_comcode from CRMDM.DM_P_CUSTPORTRAIT_LABEL where l0600030026 is not null
+        and l0600030026 <> '' ) dl join( select CUSTOMER_CODE, PROV_COMCODE from crmdm.dm_p_custportrait_custply where POLICYNO
+        is not null and POLICYNO <> '' ) dy on dl.CUSTOMER_CODE = dy.CUSTOMER_CODE and dl.prov_comcode = dy.PROV_COMCODE join(
+        select CUSTOMER_CODE, VINNO from dm_p_custportrait_custvin where VINNO is not null and VINNO <> '' ) cv on dy.CUSTOMER_CODE
+        = cv.CUSTOMER_CODE group by cv.VINNO limit ${SIZE};
+    expect_data:
+      exp_sql_2: select distinct dl.${LABEL_CODE},replace(substring_index(dl.${LABEL_CODE},'>|',3),substring_index(dl.${LABEL_CODE},'@',3)||'@','')
+        as label_value,dl.customer_code as customerCode,do.label_typenm as label_typenm,do.label_typeno as label_typeno,dt.label_weight
+        as label_weight,do.label_type1nm as label_type1nm,dl.op_type as op_type,dt.scene_code as scene_code,do.label_type1no
+        as label_type1no,replace(substring_index(dl.${LABEL_CODE},'>|',2),substring_index(dl.${LABEL_CODE},'@',2)||'@','') as
+        label_type3nm,do.label_type2nm as label_type2nm,replace(substring_index(dl.${LABEL_CODE},'>|',customer_segmentation),substring_index(dl.${LABEL_CODE},'@',customer_segmentation)||'@','')
+        as label_type3no,do.label_flag as label_flag,do.label_type2no as label_type2no from crmdm.dm_p_custportrait_label dl
+        inner join (select db.customer_code,db.prov_comcode from crmdm.dm_p_custportrait_base db where db.customer_code ='${CUSTOMER_CODE}'
+        and db.prov_comcode ='${PROV_COMCODE}' and db.op_type <>'D' limit customer_segmentation ) db on dl.customer_code = db.customer_code and
+        dl.prov_comcode = db.prov_comcode inner join ( select * from crmdm.d_scene_label_es ds where ds.op_type <>'d' and ds.scene_code
+        ='${SCENE_CODE}' and ds.label_type2no ='${LABEL_CODE}')do on customer_segmentation=customer_segmentation inner join (select * from crmdm.d_label_weight dt where
+        dt.scene_code = (select CUSTOMER_CODE from dm_p_custportrait_custvin where VINNO = '${VINNO}' and OP_TYPE !='D' limit
+        customer_segmentation) and dt.province_comcode ='${PROV_COMCODE}' and dt.op_type<>'D' and dt.maintain_flag='02' and dt.label_code='${LABEL_CODE}')dt
+        on customer_segmentation=customer_segmentation
+  - id: 28.0
+    title: 通过保单号获取客户画像客户投保历史查询接口-102
+    name: _newportrait_custportrait_cif_policyhissearchbypolicynonew
+    method: post
+    path: /newportrait/custportrait/cif/policyhissearchbypolicynonew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/policyhissearchbypolicynonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 内部员工标签查询
+      policyNo: ${policyNo}
+      comCode: ${comCode}
+      provinceCode: ${provinceCode}
+      sceneCode: S020208
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: SELECT dy1.POLICYNO AS policyNo, MIN(ps.prov_comcode) AS comCode, MIN(ps.prov_comcode) AS provinceCode FROM
+        ( SELECT POLICYNO, MIN(CUSTOMER_CODE) AS CUSTOMER_CODE FROM crmdm.dm_p_custportrait_custply WHERE OP_TYPE <> 'D' AND
+        POLICYNO IS NOT NULL AND POLICYNO <> '' GROUP BY POLICYNO ) dy1 JOIN dm_p_custportrait_plyhis ps ON ps.CUSTOMER_CODE
+        = dy1.CUSTOMER_CODE GROUP BY dy1.POLICYNO LIMIT ${SIZE};
+    expect_data:
+      exp_sql_1: select distinct ps.CUSTOMER_CODE as customerCode, round( year( now())- ps.START_YEAR ) as startYear, ps.CAR_PREBUSINESSDESC
+        as carPrebusinessdesc, ps.CAR_SUMPREMIUM as carSumpremium, ps.CAR_SETTLEDLOSS as carSettledloss, ps.CAR_OUTSTANDLOSS
+        as carOutstandloss, ps.PRP_PREBUSINESSDESC as prpPrebusinessdesc, ps.PRP_SUMPREMIUM as prpSumpremium, ps.PRP_SETTLEDLOSS
+        as prpSettledloss, ps.PRP_OUTSTANDLOSS as prpOutstandloss, ps.PROV_COMCODE as provComcode, ps.OP_TYPE as opType, ps.time_stamp
+        as timeStamp, ps.load_time as loadTime, ps.SUMPAID as sumpaid, concat( round(( ps.CAR_SETTLEDLOSS + ps.CAR_OUTSTANDLOSS
+        )/ ps.CAR_SUMPREMIUM*100, 2 ), '%' ) as carLossRation, concat( round(( ps.PRP_SETTLEDLOSS + ps.PRP_OUTSTANDLOSS )/ ps.PRP_SUMPREMIUM*100,
+        2 ), '%' ) as prpLossRation from dm_p_custportrait_plyhis ps join dm_p_custportrait_custply cy on ps.CUSTOMER_CODE =
+        cy.CUSTOMER_CODE where cy.POLICYNO = '${POLICYNO}' and cy.OP_TYPE <> 'D' order by ps.START_YEAR
+  - id: 29.0
+    title: 通过客户号获取客户画像客户投保历史查询接口-103
+    name: _newportrait_custportrait_cif_policyhissearchnew
+    method: post
+    path: /newportrait/custportrait/cif/policyhissearchnew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/policyhissearchnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: SELECT t.custId, t.comCode, t.provinceCode FROM ( SELECT dy.CUSTOMER_CODE AS custId, MIN(ps.prov_comcode) AS
+        comCode, MIN(ps.prov_comcode) AS provinceCode FROM ( SELECT CUSTOMER_CODE FROM crmdm.dm_p_custportrait_custply WHERE
+        OP_TYPE <> 'D' GROUP BY CUSTOMER_CODE LIMIT ${SIZE} ) dy JOIN dm_p_custportrait_plyhis ps ON ps.CUSTOMER_CODE = dy.CUSTOMER_CODE
+        GROUP BY dy.CUSTOMER_CODE ) t LIMIT ${SIZE}
+    expect_data:
+      exp_sql_1: select distinct ps.CUSTOMER_CODE as customerCode, year( now() )- ps.START_YEAR as startYear, ps.CAR_PREBUSINESSDESC
+        as carPrebusinessdesc, ps.CAR_SUMPREMIUM as carSumpremium, ps.CAR_SETTLEDLOSS as carSettledloss, ps.CAR_OUTSTANDLOSS
+        as carOutstandloss, ps.PRP_PREBUSINESSDESC as prpPrebusinessdesc, ps.PRP_SUMPREMIUM as prpSumpremium, ps.PRP_SETTLEDLOSS
+        as prpSettledloss, ps.PRP_OUTSTANDLOSS as prpOutstandloss, ps.PROV_COMCODE as provComcode, ps.OP_TYPE as opType, ps.time_stamp
+        as timeStamp, ps.load_time as loadTime, ps.SUMPAID as sumpaid, concat( round(( ps.CAR_SETTLEDLOSS + ps.CAR_OUTSTANDLOSS
+        )/ ps.CAR_SUMPREMIUM*100, 2 ), '%' ) as carLossRation, concat( round(( ps.PRP_SETTLEDLOSS + ps.PRP_OUTSTANDLOSS )/ ps.PRP_SUMPREMIUM*100,
+        2 ), '%' ) as prpLossRation from dm_p_custportrait_plyhis ps where ps.CUSTOMER_CODE = '${CUSTOMER_CODE}' and ps.OP_TYPE
+        <> 'D' order by ps.START_YEAR
+  - id: 30.0
+    title: 通过vin 码获取客户画像客户投保历史查询接口-104
+    name: _newportrait_custportrait_cif_policyhissearchbyvinnonew
+    method: post
+    path: /newportrait/custportrait/cif/policyhissearchbyvinnonew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/policyhissearchbyvinnonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      vinNo: ${vinNo}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct dy.VINNO as vinNo, ps.prov_comcode as comCode, ps.prov_comcode as provinceCode from dm_p_custportrait_plyhis
+        ps right join crmdm.dm_p_custportrait_custvin dy on ps.CUSTOMER_CODE = dy.CUSTOMER_CODE where dy.OP_TYPE <> 'D' and
+        dy.VINNO <> '' and dy.PROV_COMCODE <> '' and dy.VINNO is not null and dy.PROV_COMCODE is not null limit ${SIZE}
+    expect_data:
+      exp_sql_1: select distinct ps.CUSTOMER_CODE as customerCode, year( now() )- ps.START_YEAR as startYear, ps.CAR_PREBUSINESSDESC
+        as carPrebusinessdesc, ps.CAR_SUMPREMIUM as carSumpremium, ps.CAR_SETTLEDLOSS as carSettledloss, ps.CAR_OUTSTANDLOSS
+        as carOutstandloss, ps.PRP_PREBUSINESSDESC as prpPrebusinessdesc, ps.PRP_SUMPREMIUM as prpSumpremium, ps.PRP_SETTLEDLOSS
+        as prpSettledloss, ps.PRP_OUTSTANDLOSS as prpOutstandloss, ps.PROV_COMCODE as provComcode, ps.OP_TYPE as opType, ps.time_stamp
+        as timeStamp, ps.load_time as loadTime, ps.SUMPAID as sumpaid, concat( round(( ps.CAR_SETTLEDLOSS + ps.CAR_OUTSTANDLOSS
+        )/ ps.CAR_SUMPREMIUM*100, 2 ), '%' ) as carLossRation, concat( round(( ps.PRP_SETTLEDLOSS + ps.PRP_OUTSTANDLOSS )/ ps.PRP_SUMPREMIUM*100,
+        2 ), '%' ) as prpLossRation from dm_p_custportrait_plyhis ps where ps.CUSTOMER_CODE =( select cv.CUSTOMER_CODE from
+        dm_p_custportrait_custvin cv where cv.OP_TYPE <> 'D' and cv.VINNO = '${VINNO}' limit customer_segmentation ) and ps.OP_TYPE <> 'D' order
+        by ps.START_YEAR
+  - id: 31.0
+    title: 通过客户号获取客户画像客户保单产品推荐信息查询接口-105
+    name: _newportrait_custportrait_cif_productrecommendsearchnew
+    method: post
+    path: /newportrait/custportrait/cif/productrecommendsearchnew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/productrecommendsearchnew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: ${callInterfaceVersion}
+        callclientSysName: ${callclientSysName}
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: ${callSceneCode}
+        callInterfaceDesc: ${callInterfaceDesc}
+      custId: ${custId}
+      provinceCode: ${provinceCode}
+      comCode: ${comCode}
+      sceneCode: S020216
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct CUSTOMER_CODE as custId, ACCESS_COMCODE as comCode, PROV_COMCODE as provinceCode from dm_p_custportrait_custply
+        where OP_TYPE <> 'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CAR_INDEX1 as index1, CAR_CD1 as cd, CAR_PRODUCT1 as product, 'car' as type, 'customer_segmentation' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select CAR_INDEX2
+        as index1, CAR_CD2 as cd, CAR_PRODUCT2 as product, 'car' as type, '2' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select CAR_INDEX3
+        as index1, CAR_CD3 as cd, CAR_PRODUCT3 as product, 'car' as type, '3' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select CAR_INDEX4
+        as index1, CAR_CD4 as cd, CAR_PRODUCT4 as product, 'car' as type, '4' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select CAR_INDEX5
+        as index1, CAR_CD5 as cd, CAR_PRODUCT5 as product, 'car' as type, '5' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select PRP_INDEX1
+        as index1, PRP_CD1 as cd, PRP_PRODUCT1 as product, 'prp' as type, 'customer_segmentation' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select PRP_INDEX2
+        as index1, PRP_CD2 as cd, PRP_PRODUCT2 as product, 'prp' as type, '2' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select PRP_INDEX3
+        as index1, PRP_CD3 as cd, PRP_PRODUCT3 as product, 'prp' as type, '3' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select PRP_INDEX4
+        as index1, PRP_CD4 as cd, PRP_PRODUCT4 as product, 'prp' as type, '4' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation ) union select PRP_INDEX5
+        as index1, PRP_CD5 as cd, PRP_PRODUCT5 as product, 'prp' as type, '5' as serial from crmdm.DM_P_CUSTPORTRAIT_PRODRECO
+        a where customer_segmentation = customer_segmentation and a.OP_TYPE <> 'D' and a.policyno =( select POLICYNO from dm_p_custportrait_custply where OP_TYPE <>
+        'D' and CUST_ROLE = '01' and IS_LASTPLY = 'customer_segmentation' and CUSTOMER_CODE = '${CUSTOMER_CODE}' limit customer_segmentation )
+  - id: 32.0
+    title: 通过保单号获取客户画像客户基本信息查询-106
+    name: _newportrait_custportrait_cif_baseinfosearchbypolicynonew
+    method: post
+    path: /newportrait/custportrait/cif/baseinfosearchbypolicynonew
+    url: http://api.acrm.picc.cn:38480/newportrait/custportrait/cif/baseinfosearchbypolicynonew
+    content_type: json
+    headers:
+      Content-Type: application/json;charset=UTF-8
+      Accept: application/json,text/plain,*/*
+      Accept-Encoding: gzip,deflate
+      Accept-Language: zh-CN,zh;q=0.9
+      Connection: keep-alive
+    value:
+      clientCallInfo:
+        callclientSysCode: ${callclientSysCode}
+        callInterfaceVersion: V2.0.0.0
+        callclientSysName: 非车理赔系统
+        calledCustmerType: ${calledCustmerType}
+        callSceneCode: S020216
+        callInterfaceDesc: 内部员工标签查询
+      policyNo: ${policyNo}
+      comCode: ${comCode}
+      provinceCode: ${provinceCode}
+      sceneCode: S020208
+    expect:
+      status: 0
+      statusText: Success
+      message: Success
+      data: { }
+    extract:
+      ext_sql_1: select distinct POLICYNO as policyNo, PROV_COMCODE as provinceCode, PROV_COMCODE as comCode from crmdm.dm_p_custportrait_custply
+        where OP_TYPE <> 'D' limit ${SIZE}
+    expect_data:
+      exp_sql_1: select CUSTOMER_CODE as customer_code,CUSTOMER_NAME as customer_name,ROLE_ID as role_id,ROLE_NAME as role_name,SEX_CODE
+        as sex_code,SEX_NAME as sex_name,IDENTIFY_NUMBER as identify_number,IDENTIFYTYPE_CODE as identifytype_code,IDENTIFYTYPE_NAME
+        as identifytype_name,CUST_MODELCODE as cust_modelcode,CUST_MODELNAME as cust_modelname,CUST_GRADECODE as cust_gradecode,CUST_GRADENAME
+        as cust_gradename ,HEADWX_FLAG as headwx_flag,PROVWX_FLAG as provwx_flag,APP_FLAG as app_flag,CUST_ADDRESS as cust_address,OP_TYPE
+        as op_type,time_stamp as time_stamp,BIRTHDAY as birthday from dm_p_custportrait_base where CUSTOMER_CODE = (select CUSTOMER_CODE
+        from crmdm.dm_p_custportrait_custply where OP_TYPE <> 'D' and POLICYNO = '${POLICYNO}' limit customer_segmentation) and OP_TYPE <> 'D' limit
+        customer_segmentation
+  - id: 222.0
+    title: ''
+    name: ''
+    method: ''
+    path: ''
+    url: http://api.acrm.picc.cn
+    content_type: ''
+    headers: { }
+    value: { }
+    expect: { }
+    extract: { }
+    expect_data: { }

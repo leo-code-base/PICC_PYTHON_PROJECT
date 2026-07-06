@@ -1,0 +1,33 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE/OS files
+.DS_Store
+.idea/
+
+# Test/runtime artifacts
+automation/artifacts/
+automation/test_response/
+Test Results - .html
+日志
+带注释
+
+# Local archives and third-party packages
+*.zip
+third_party/
+
+# Local/sensitive config
+leo.ini
+my_backend/.env
+automation/config/*.ini
+!automation/config/*.example.ini
+

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "mini_001",
+    "name": "mini_api",
+    "module": "mini_api",
+    "title": "小程序当前用户未登录",
+    "method": "get",
+    "path": "/api/mini/me",
+    "contentType": "json",
+    "value": {},
+    "expect": {
+      "status_code": 200,
+      "contains_keys": ["is_logged_in", "user", "activation", "access"],
+      "json_equals": {
+        "is_logged_in": false
+      }
+    }
+  },
+  {
+    "id": "mini_002",
+    "name": "mini_api",
+    "module": "mini_api",
+    "title": "小程序错误密码登录失败",
+    "method": "post",
+    "path": "/api/mini/login",
+    "contentType": "json",
+    "value": {
+      "username": "__not_exists__",
+      "password": "__bad_password__"
+    },
+    "expect": {
+      "status_code": 400,
+      "json_equals": {
+        "detail": "用户名或密码不正确"
+      }
+    }
+  }
+]

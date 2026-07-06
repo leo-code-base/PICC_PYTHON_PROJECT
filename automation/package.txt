@@ -1,0 +1,10 @@
+pytest
+pytest-html
+pytest-xdist
+pytest-ordering
+pytest-rerunfailures
+allure-pytest
+
+pip install -r .\package.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+

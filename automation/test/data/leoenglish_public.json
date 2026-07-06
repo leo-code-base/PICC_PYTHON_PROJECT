@@ -1,0 +1,46 @@
+[
+  {
+    "id": "public_001",
+    "name": "public_api",
+    "module": "public_api",
+    "title": "公告接口未登录可访问",
+    "method": "get",
+    "path": "/api/announcements",
+    "contentType": "json",
+    "value": {},
+    "expect": {
+      "status_code": 200,
+      "contains_keys": ["announcements"]
+    }
+  },
+  {
+    "id": "public_002",
+    "name": "public_api",
+    "module": "public_api",
+    "title": "访问权限接口未登录可访问",
+    "method": "get",
+    "path": "/api/access",
+    "contentType": "json",
+    "value": {},
+    "expect": {
+      "status_code": 200,
+      "contains_keys": ["logged_in", "purchase"],
+      "json_equals": {
+        "logged_in": false
+      }
+    }
+  },
+  {
+    "id": "public_003",
+    "name": "public_api",
+    "module": "public_api",
+    "title": "词库接口未登录应跳转登录",
+    "method": "get",
+    "path": "/api/vocab",
+    "contentType": "json",
+    "value": {},
+    "expect": {
+      "status_code": 303
+    }
+  }
+]
