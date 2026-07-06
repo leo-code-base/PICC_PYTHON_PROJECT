@@ -74,13 +74,7 @@ jobs:
 
           cd "$(dirname "$0")"
 
-          if [ -x /opt/homebrew/bin/allure ]; then
-            /opt/homebrew/bin/allure open .
-          elif [ -x /usr/local/bin/allure ]; then
-            /usr/local/bin/allure open .
-          else
-            allure open .
-          fi
+          /opt/homebrew/bin/allure open .
 
           echo "按任意键退出..."
           read -n 1
