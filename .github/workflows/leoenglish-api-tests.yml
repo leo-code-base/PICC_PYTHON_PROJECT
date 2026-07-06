@@ -30,6 +30,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest==8.3.2 pytest-xdist==3.8.0 allure-pytest==2.13.5 requests==2.32.3
+          npm install -g allure-commandline@2.29.0
 
       - name: Create LeoEnglish CI config
         run: |
@@ -63,11 +64,33 @@ jobs:
             --clean-alluredir \
             -v
 
-      - name: Upload Allure results
+      - name: Generate Allure HTML report
+        if: always()
+        run: |
+          REPORT_DIR="automation/artifacts/reports/leoenglish_${GITHUB_RUN_NUMBER}_${GITHUB_RUN_ATTEMPT}"
+          allure generate automation/artifacts/allure-results -o "$REPORT_DIR" --clean
+          cat > "$REPORT_DIR/查看报告.command" <<'EOF'
+          #!/bin/bash
+
+          cd "$(dirname "$0")"
+
+          if [ -x /opt/homebrew/bin/allure ]; then
+            /opt/homebrew/bin/allure open .
+          elif [ -x /usr/local/bin/allure ]; then
+            /usr/local/bin/allure open .
+          else
+            allure open .
+          fi
+
+          echo "按任意键退出..."
+          read -n 1
+          EOF
+          chmod +x "$REPORT_DIR/查看报告.command"
+
+      - name: Upload Allure HTML report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: leoenglish-allure-results
-          path: automation/artifacts/allure-results
+          name: leoenglish-allure-report
+          path: automation/artifacts/reports/leoenglish_${{ github.run_number }}_${{ github.run_attempt }}
           if-no-files-found: warn
-
